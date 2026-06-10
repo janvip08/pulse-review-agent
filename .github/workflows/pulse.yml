@@ -1,0 +1,32 @@
+name: Weekly Pulse Agent
+
+on:
+  schedule:
+    # Run every Monday at 3:30 AM UTC (9:00 AM IST)
+    - cron: '30 3 * * 1'
+  workflow_dispatch: # Allows manual run trigger from GitHub UI
+
+jobs:
+  run-pulse:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run E2E Pulse Agent
+        run: npm run pulse
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GOOGLE_DOC_ID: ${{ secrets.GOOGLE_DOC_ID }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          MCP_SERVER_URL: ${{ secrets.MCP_SERVER_URL }}

@@ -1,0 +1,30 @@
+{
+  "name": "pulse-review",
+  "version": "1.0.0",
+  "description": "AI-powered Weekly Pulse Agent for app review aggregation, clustering, and reporting",
+  "main": "src/phase1/index.ts",
+  "scripts": {
+    "test": "ts-node tests/phase1/runTests.ts",
+    "test:phase2": "ts-node tests/phase2/runTests.ts",
+    "test:phase3": "ts-node tests/phase3/runTests.ts",
+    "test:phase4": "ts-node tests/phase4/runTests.ts",
+    "ingest": "ts-node src/phase1/run.ts",
+    "analyze": "ts-node src/phase2/run.ts",
+    "publish": "ts-node src/phase3/run.ts",
+    "pulse": "ts-node src/phase4/run.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "app-store-scraper": "^0.18.0",
+    "dotenv": "^17.4.2",
+    "google-play-scraper": "^10.1.3",
+    "groq-sdk": "^1.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "ts-node": "^10.9.2",
+    "@types/node": "^20.12.12"
+  }
+}

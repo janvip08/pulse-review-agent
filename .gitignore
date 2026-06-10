@@ -1,0 +1,13 @@
+# Dependency directories
+node_modules/
+
+# Environment variables
+.env
+
+# Build outputs / logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Pipeline run outputs and logs (Phase 4)
+data/
